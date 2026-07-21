@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAJIAN GENDUT</title>
+
+<style>
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f3f5f7;
+    margin:0;
+}
+
+.container{
+    width:90%;
+    max-width:900px;
+    margin:30px auto;
+}
+
+h1{
+    text-align:center;
+    color:#fff;
+    background:#28a745;
+    padding:15px;
+    border-radius:10px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#28a745;
+    color:white;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+button:disabled{
+    background:gray;
+    cursor:not-allowed;
+}
+
+.total{
+    font-size:24px;
+    color:#28a745;
+    font-weight:bold;
+    text-align:center;
+}
+
+.reset{
+    background:red;
+    margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>💰 GAJIAN GENDUT 💰</h1>
+
+<div class="card">
+
+<div class="total">
+Total Penghasilan<br>
+<span id="total">Rp0</span>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Tanggal</th>
+<th>Nominal</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="data"></tbody>
+
+</table>
+
+<center>
+<button class="reset" onclick="resetData()">Reset Data</button>
+</center>
+
+</div>
+
+</div>
+
+<script>
+
+const GAJI = 19600000;
+
+const jadwal = [
+"Jumat, 24 Juli 2026",
+"Jumat, 31 Juli 2026",
+"Jumat, 7 Agustus 2026",
+"Jumat, 14 Agustus 2026",
+"Jumat, 21 Agustus 2026",
+"Jumat, 28 Agustus 2026",
+"Jumat, 4 September 2026",
+"Jumat, 11 September 2026",
+"Jumat, 18 September 2026"
+];
+
+let status = JSON.parse(localStorage.getItem("gajian_gendut")) || Array(jadwal.length).fill(false);
+
+function formatRupiah(x){
+return "Rp" + x.toLocaleString("id-ID");
+}
+
+function tampilkan(){
+
+let html="";
+let total=0;
+
+jadwal.forEach((tgl,index)=>{
+
+if(status[index]) total+=GAJI;
+
+html+=`
+<tr>
+<td>${index+1}</td>
+<td>${tgl}</td>
+<td>${formatRupiah(GAJI)}</td>
+<td>
+
+<button
+${status[index]?"disabled":""}
+onclick="gajian(${index})">
+
+${status[index]?"✓ Sudah Gajian":"Sudah Gajian"}
+
+</button>
+
+</td>
+</tr>
+`;
+
+});
+
+document.getElementById("data").innerHTML=html;
+document.getElementById("total").innerHTML=formatRupiah(total);
+
+localStorage.setItem("gajian_gendut",JSON.stringify(status));
+
+}
+
+function gajian(i){
+status[i]=true;
+tampilkan();
+}
+
+function resetData(){
+
+if(confirm("Reset seluruh data gajian?")){
+
+status=Array(jadwal.length).fill(false);
+
+localStorage.removeItem("gajian_gendut");
+
+tampilkan();
+
+}
+
+}
+
+tampilkan();
+
+</script>
+
+</body>
+</html>
